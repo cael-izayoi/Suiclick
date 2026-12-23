@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тихая обсерватория</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,500;1,300&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Тихая обсерватория</h1>
+    <nav class="tabs" aria-label="Разделы игры">
+      <button class="tab active" type="button" data-tab="shop" aria-current="true">Улучшения</button>
+      <button class="tab" type="button" data-tab="stars">Созвездия</button>
+      <button class="tab" type="button" data-tab="ach">Достижения</button>
+      <button class="tab" type="button" data-tab="archive">Архив</button>
+      <button class="tab" type="button" data-tab="stats">Статистика</button>
+    </nav>
+  </header>
+
+  <main class="layout" id="game" inert>
+
+    <section class="stage" aria-label="Игровое поле">
+      <button class="hint-tip" type="button" aria-label="Подсказка" aria-describedby="cheat-hint">
+        <span aria-hidden="true">?</span>
+        <span class="hint-tooltip" id="cheat-hint" role="tooltip">Самый известный чит</span>
+      </button>
+      <div class="count" id="count">0</div>
+      <p class="unit">звёздной пыли</p>
+      <p class="rate"><span id="rate">0</span> в секунду</p>
+      <p class="light"><span id="light">0</span> звёздного света</p>
+      <button class="orb" id="collect" type="button">Собрать</button>
+    </section>
+
+    <div class="panel">
+
+      <section class="view" id="view-shop">
+        <h2 class="visually-hidden">Улучшения</h2>
+        <div class="modes" id="modes">
+          <button class="mode active" type="button" data-mode="1">×1</button>
+          <button class="mode" type="button" data-mode="10">×10</button>
+          <button class="mode" type="button" data-mode="max">MAX</button>
+        </div>
+        <div class="list" id="shop">
+        <article class="card" data-id="scoop">
+          <button class="item" type="button">
+            <span class="name">Совок</span>
+            <span class="cost">20</span>
+            <span class="desc">+1 пыли за клик</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="net">
+          <button class="item" type="button">
+            <span class="name">Сачок</span>
+            <span class="cost">15</span>
+            <span class="desc">Ловит 1 пыль в секунду</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="lens">
+          <button class="item" type="button">
+            <span class="name">Телескоп</span>
+            <span class="cost">120</span>
+            <span class="desc">8 пыли в секунду</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="dome">
+          <button class="item" type="button">
+            <span class="name">Купол</span>
+            <span class="cost">1100</span>
+            <span class="desc">47 пыли в секунду</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="probe">
+          <button class="item" type="button">
+            <span class="name">Зонд</span>
+            <span class="cost">12000</span>
+            <span class="desc">260 пыли в секунду</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="sphere">
+          <button class="item" type="button">
+            <span class="name">Звёздная сеть</span>
+            <span class="cost">130000</span>
+            <span class="desc">1400 пыли в секунду</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="luck">
+          <button class="item" type="button">
+            <span class="name">Линза удачи</span>
+            <span class="cost">200</span>
+            <span class="desc">+1% к шансу критического клика</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="beacon">
+          <button class="item" type="button">
+            <span class="name">Маяк</span>
+            <span class="cost">500</span>
+            <span class="desc">Паузы между падающими звёздами короче на 6%</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="facet">
+          <button class="item" type="button">
+            <span class="name">Огранка</span>
+            <span class="cost">1500</span>
+            <span class="desc">Критический клик сильнее на ×0,5</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        <article class="card" data-id="echo">
+          <button class="item" type="button">
+            <span class="name">Резонатор</span>
+            <span class="cost">5000</span>
+            <span class="desc">+5% ко всему пассивному доходу</span>
+            <span class="owned">Есть: 0</span>
+          </button>
+        </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-stars" hidden>
+        <h2 class="visually-hidden">Созвездия</h2>
+        <p class="hint">Звёздный свет дают падающие звёзды. Созвездие открывается один раз и работает навсегда.</p>
+        <div class="list" id="stars">
+        <article class="card" data-id="lyra">
+          <button class="item" type="button">
+            <span class="name">Лира</span>
+            <span class="cost">2 ед. света</span>
+            <span class="desc">+50% пыли за клик</span>
+            <span class="owned"></span>
+          </button>
+        </article>
+        <article class="card" data-id="orion">
+          <button class="item" type="button">
+            <span class="name">Орион</span>
+            <span class="cost">4 ед. света</span>
+            <span class="desc">+25% к пассивному доходу</span>
+            <span class="owned"></span>
+          </button>
+        </article>
+        <article class="card" data-id="cassiopeia">
+          <button class="item" type="button">
+            <span class="name">Кассиопея</span>
+            <span class="cost">6 ед. света</span>
+            <span class="desc">+5% к шансу критического клика</span>
+            <span class="owned"></span>
+          </button>
+        </article>
+        <article class="card" data-id="cygnus">
+          <button class="item" type="button">
+            <span class="name">Лебедь</span>
+            <span class="cost">9 ед. света</span>
+            <span class="desc">Паузы между падающими звёздами короче на 30%</span>
+            <span class="owned"></span>
+          </button>
+        </article>
+        <article class="card" data-id="taurus">
+          <button class="item" type="button">
+            <span class="name">Телец</span>
+            <span class="cost">12 ед. света</span>
+            <span class="desc">Критический клик сильнее на ×2</span>
+            <span class="owned"></span>
+          </button>
+        </article>
+        <article class="card" data-id="draco">
+          <button class="item" type="button">
+            <span class="name">Дракон</span>
+            <span class="cost">16 ед. света</span>
+            <span class="desc">Падающие звёзды дают вдвое больше пыли</span>
+            <span class="owned"></span>
+          </button>
+        </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-ach" hidden>
+        <h2 class="visually-hidden">Достижения</h2>
+        <div class="list" id="ach">
+        <article class="card" data-id="first">
+          <div class="item static">
+            <span class="name">Первая пыль</span>
+            <span class="cost">+25 пыли</span>
+            <span class="desc">Сделай первый клик</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        <article class="card" data-id="hundred">
+          <div class="item static">
+            <span class="name">Привычка</span>
+            <span class="cost">+500 пыли</span>
+            <span class="desc">Сделай 100 кликов</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        <article class="card" data-id="lucky">
+          <div class="item static">
+            <span class="name">Везунчик</span>
+            <span class="cost">+1 ед. света</span>
+            <span class="desc">10 критических кликов</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        <article class="card" data-id="catcher">
+          <div class="item static">
+            <span class="name">Ловец звёзд</span>
+            <span class="cost">+2 ед. света</span>
+            <span class="desc">Поймай 3 падающие звезды</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        <article class="card" data-id="hoarder">
+          <div class="item static">
+            <span class="name">Запасливый</span>
+            <span class="cost">+2000 пыли</span>
+            <span class="desc">Собери 10000 пыли за всё время</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        <article class="card" data-id="builder">
+          <div class="item static">
+            <span class="name">Строитель</span>
+            <span class="cost">+2 ед. света</span>
+            <span class="desc">Купи 25 улучшений</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        <article class="card" data-id="mapper">
+          <div class="item static">
+            <span class="name">Картограф</span>
+            <span class="cost">+25000 пыли</span>
+            <span class="desc">Открой 3 созвездия</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        <article class="card" data-id="million">
+          <div class="item static">
+            <span class="name">Миллионер</span>
+            <span class="cost">+5 ед. света</span>
+            <span class="desc">Собери 1000000 пыли за всё время</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        <article class="card" data-id="autoclicker" hidden>
+          <div class="item static">
+            <span class="name">Автокликер? Не, показалось</span>
+            <span class="cost">+1 ед. света</span>
+            <span class="desc">Больше 150 кликов за пять секунд</span>
+            <span class="owned">закрыто</span>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-archive" hidden>
+        <h2>Архив Суисей</h2>
+        <p class="hint">Открывай записи за звёздную пыль. Официальные ресурсы доступны сразу.</p>
+        <div id="archive"></div>
+      </section>
+
+      <section class="view" id="view-stats" hidden>
+        <h2 class="visually-hidden">Статистика</h2>
+        <dl class="stats" id="stats">
+        <div class="stat">
+          <dt>Всего собрано пыли</dt>
+          <dd data-stat="total">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Всего кликов</dt>
+          <dd data-stat="clicks">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Критических кликов</dt>
+          <dd data-stat="crits">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Куплено улучшений</dt>
+          <dd data-stat="bought">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Найдено падающих звёзд</dt>
+          <dd data-stat="stars">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Время игры</dt>
+          <dd data-stat="time">0 мин 00 с</dd>
+        </div>
+        <div class="stat">
+          <dt>Шанс критического клика</dt>
+          <dd data-stat="critChance">5%</dd>
+        </div>
+        <div class="stat">
+          <dt>Сила критического клика</dt>
+          <dd data-stat="critMult">×5</dd>
+        </div>
+        </dl>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p id="save-status" role="status">Загрузка сохранения…</p>
+    <label class="reset">Импорт старого сохранения <input id="import-save" type="file" accept="application/json,.json"></label>
+    <button class="reset" id="export-save" type="button">Скачать копию сохранения</button>
+    <button class="reset" id="export-recovery" type="button" hidden>Скачать аварийную копию</button>
+    <button class="reset" id="reset" type="button">Начать заново</button>
+  </footer>
+
+  <div class="toasts" id="toasts"></div>
+
+  <!-- пасхалка: картинка показывается после конами-кода -->
+  <div class="secret" id="secret" hidden>
+    <img src="files/small_sui.png" alt="">
+  </div>
+
+  <script src="js/game.js"></script>
+  <script src="js/archive.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
